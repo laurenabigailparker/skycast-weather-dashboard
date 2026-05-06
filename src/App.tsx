@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
+
 
 type WeatherData = {
   city: string;
@@ -71,11 +71,16 @@ export default function App() {
       setLoading(true);
       setError("");
 
-      const res = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?q=${searchCity}&units=imperial&appid=${API_KEY}`
-      );
 
-      const data = await res.json();
+const API_KEY = import.meta.env.VITE_WEATHER_API_KEY
+
+const res = await fetch(
+  `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=imperial`
+)
+
+const data = await res.json()
+
+console.log(data)
 
       if (!res.ok) {
         throw new Error(data.message || "City not found.");
